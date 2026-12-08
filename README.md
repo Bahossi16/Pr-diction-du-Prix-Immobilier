@@ -12,9 +12,26 @@ Projet de Machine Learning (régression) avec interface web Flask, basé sur `kr
 
 ## Installation et lancement
 
+### Windows (PowerShell)
+
 ```powershell
-cd D:\Downloads\ml\bostonhousepricing
+git clone https://github.com/Bahossi16/Pr-diction-du-Prix-Immobilier.git
+cd Pr-diction-du-Prix-Immobilier
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python train.py
+python app.py
+```
+
+### Linux / macOS
+
+```bash
+git clone https://github.com/Bahossi16/Pr-diction-du-Prix-Immobilier.git
+cd Pr-diction-du-Prix-Immobilier
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 python train.py
 python app.py
 ```
