@@ -1,14 +1,22 @@
-### Boston House Pricing Prediction
+# Prédiction du Prix Immobilier (Boston Housing)
 
-### Software And Tools Requirements
+Projet de Machine Learning (régression) avec interface web Flask, basé sur `krishnaik06/bostonhousepricing`.
 
-1. [Github Account](https://github.com)
-2. [HerokuAccount](https://heroku.com)
-3. [VSCodeIDE](https://code.visualstudio.com/)
-4. [GitCLI](https://git-scm.com/book/en/v2/Getting-Started-The-Command-Line)
+## Structure du projet
 
-Create a new environment
+- `boston.csv` : Jeu de données Boston Housing (506 observations, 13 variables + cible `MEDV`).
+- `train.py` : Entraîne et compare `LinearRegression`, `Ridge` et `RandomForestRegressor`, puis sauvegarde `scaling.pkl` et `regmodel.pkl`.
+- `app.py` : Application Flask exposant l'interface web (`/`) et l'API JSON (`/predict_api`).
+- `templates/home.html` : Formulaire web en français.
+- `Linear Regression ML Implementation.ipynb` : Notebook d'analyse exploratoire (EDA) et entraînement.
 
+## Installation et lancement
+
+```powershell
+cd D:\Downloads\ml\bostonhousepricing
+.\.venv\Scripts\Activate.ps1
+python train.py
+python app.py
 ```
-conda create -p venv python==3.7 -y
-```
+
+Ouvrir ensuite `http://127.0.0.1:5000` dans le navigateur.

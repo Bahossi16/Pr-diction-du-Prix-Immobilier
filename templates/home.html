@@ -1,48 +1,64 @@
 <!DOCTYPE html>
-<html >
-
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>ML API</title>
-  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
-<link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
-<link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
-<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
-
-  
+  <title>Prédiction Prix Immobilier (Boston)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 32px auto; padding: 0 16px; }
+    h1 { font-size: 1.4rem; }
+    label { display: block; margin-top: 8px; font-size: 0.9rem; font-weight: 600; }
+    input { width: 100%; padding: 6px 8px; margin-top: 2px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; width: 100%; font-size: 1rem; cursor: pointer; }
+    .result { margin-top: 16px; padding: 12px; background: #eef6ee; border: 1px solid #8bc34a; font-weight: 600; }
+  </style>
 </head>
-
 <body>
- <div class="login">
-	<h1>Boston House Price Prediction</h1>
+  <h1>Prédiction du Prix Immobilier</h1>
+  <form action="{{ url_for('predict') }}" method="post">
+    <label>CRIM (Taux de criminalité)</label>
+    <input type="number" step="any" name="CRIM" placeholder="ex: 0.00632" required>
 
-     <!-- Main Input For Receiving Query to our ML -->
-    <form action="{{ url_for('predict')}}"method="post">
-      <input type="text" name="CRIM" placeholder="CRIM" required="required" /><br>
-    	<input type="text" name="ZN" placeholder="ZN" required="required" /><br>
-        <input type="text" name="INDUS" placeholder="INDUS" required="required" /><br>
-        <input type="text" name="CHAS" placeholder="CHAS" required="required" /><br>
-        <input type="text" name="NOX" placeholder="NOX" required="required" /><br>
-        <input type="text" name="RM" placeholder="RM" required="required" /><br>
-        <input type="text" name="Age" placeholder="Age" required="required" /><br>
-        <input type="text" name="DIS" placeholder="DIS" required="required" /><br>
-        <input type="text" name="RAD" placeholder="RAD" required="required" /><br>
-        <input type="text" name="TAX" placeholder="TAX" required="required" /><br>
-        <input type="text" name="PTRATIO" placeholder="PTRATIO" required="required" /><br>
-        <input type="text" name="B" placeholder="B" required="required" /><br>
-        <input type="text" name="LSTAT" placeholder="LSTAT" required="required" /><br>
+    <label>ZN (Terrains résidentiels > 25 000 sq.ft, %)</label>
+    <input type="number" step="any" name="ZN" placeholder="ex: 18.0" required>
 
-       
+    <label>INDUS (Surface commerciale non-détail, %)</label>
+    <input type="number" step="any" name="INDUS" placeholder="ex: 2.31" required>
 
-        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
-    </form>
+    <label>CHAS (Proche rivière Charles : 1=oui, 0=non)</label>
+    <input type="number" step="any" name="CHAS" placeholder="ex: 0" required>
 
-   <br>
-   <br>
-  
-   
- </div>
- {{prediction_text}}
+    <label>NOX (Concentration oxydes d'azote)</label>
+    <input type="number" step="any" name="NOX" placeholder="ex: 0.538" required>
 
+    <label>RM (Nombre moyen de pièces)</label>
+    <input type="number" step="any" name="RM" placeholder="ex: 6.575" required>
+
+    <label>AGE (Logements construits avant 1940, %)</label>
+    <input type="number" step="any" name="AGE" placeholder="ex: 65.2" required>
+
+    <label>DIS (Distance aux centres d'emploi)</label>
+    <input type="number" step="any" name="DIS" placeholder="ex: 4.09" required>
+
+    <label>RAD (Accès aux autoroutes radiales)</label>
+    <input type="number" step="any" name="RAD" placeholder="ex: 1" required>
+
+    <label>TAX (Taux de taxe foncière / 10 000 $)</label>
+    <input type="number" step="any" name="TAX" placeholder="ex: 296" required>
+
+    <label>PTRATIO (Ratio élèves/enseignant)</label>
+    <input type="number" step="any" name="PTRATIO" placeholder="ex: 15.3" required>
+
+    <label>B (Indice démographique du dataset)</label>
+    <input type="number" step="any" name="B" placeholder="ex: 396.9" required>
+
+    <label>LSTAT (% population à faible revenu)</label>
+    <input type="number" step="any" name="LSTAT" placeholder="ex: 4.98" required>
+
+    <button type="submit">Prédire le prix</button>
+  </form>
+
+  {% if prediction_text %}
+    <div class="result">{{ prediction_text }}</div>
+  {% endif %}
 </body>
 </html>
